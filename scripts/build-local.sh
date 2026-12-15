@@ -24,6 +24,7 @@ if [ ${#PATCHES[@]} -eq 0 ]; then
     -e "Feed filter" -e "Downloads" -e "SIM spoof"
     -e "Remember clear display" -e "Show seekbar"
     -e "Playback speed" -e "Disable login requirement"
+    -e "Hold to speed up"
   )
 fi
 
