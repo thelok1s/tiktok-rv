@@ -82,8 +82,8 @@
 5. На открывшейся странице в самом верху (первым пунктом) нажмите на **«ReVanced settings»**.
 
 Внутри меню доступны параметры:
-* **Feed filter:** выключение рекламы, пропуск рекламы при показе (`Skip ads at render`), скрытие прямых эфиров, историй и фото-постов.
-* **Downloads:** выбор папки для загрузок и отключение водяных знаков TikTok.
+* **Feed filter:** выключение рекламы, пропуск рекламы при показе (`Skip ads at render`), скрытие прямых эфиров, историй и фото-постов. Опция `Hide mini dramas` скрывает мини-драмы в рекомендациях и подписках по метаданным TikTok. По умолчанию она выключена.
+* **Downloads:** выбор папки для загрузок. Опция `Remove watermark` также отключает добавление логотипа при сохранении фото из комментариев. Встроенные в исходное изображение знаки остаются.
 * **SIM spoof:** подмена региона SIM-карты (по умолчанию — `LV`, Латвия) для обхода ограничений ленты.
 * **About / Extension:** версии мода и ссылка на репозиторий.
 
@@ -200,8 +200,8 @@ The mod's settings menu is integrated directly into TikTok, but is tucked away i
 5. At the very top of that page, tap the first item: **"ReVanced settings"**.
 
 Inside the menu you can configure:
-* **Feed filter:** Ad removal toggles, render-time ad auto-skip (`Skip ads at render`), hiding live streams, stories, and photo posts.
-* **Downloads:** Custom download directory and watermark removal.
+* **Feed filter:** Ad removal toggles, render-time ad auto-skip (`Skip ads at render`), hiding live streams, stories, and photo posts. Enable `Hide mini dramas` to filter TikTok-tagged mini dramas in For You and Following. It is off by default.
+* **Downloads:** Custom download directory and watermark removal. `Remove watermark` also skips the logo added when saving comment photos. It preserves marks already embedded in the image.
 * **SIM spoof:** SIM country code spoofing (default is `LV` - Latvia).
 * **About / Extension:** Version information and repository links.
 

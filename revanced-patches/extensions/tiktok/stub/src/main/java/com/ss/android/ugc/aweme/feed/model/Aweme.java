@@ -35,6 +35,10 @@ public class Aweme {
         throw new UnsupportedOperationException("Stub");
     }
 
+    public PaidContentInfo getMPaidContentInfo() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
     public boolean getIsTikTokStory() {
         throw new UnsupportedOperationException("Stub");
     }
