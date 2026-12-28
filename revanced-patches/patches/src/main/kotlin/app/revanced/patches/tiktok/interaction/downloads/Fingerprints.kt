@@ -1,12 +1,7 @@
 package app.revanced.patches.tiktok.interaction.downloads
 
-import app.revanced.patcher.accessFlags
-import app.revanced.patcher.definingClass
-import app.revanced.patcher.gettingFirstMethodDeclaratively
-import app.revanced.patcher.name
-import app.revanced.patcher.parameterTypes
+import app.revanced.patcher.*
 import app.revanced.patcher.patch.BytecodePatchContext
-import app.revanced.patcher.returnType
 import com.android.tools.smali.dexlib2.AccessFlags
 
 internal val BytecodePatchContext.aclCommonShareMethod by gettingFirstMethodDeclaratively {
@@ -27,6 +22,14 @@ internal val BytecodePatchContext.aclCommonShare3Method by gettingFirstMethodDec
     accessFlags(AccessFlags.PUBLIC, AccessFlags.FINAL)
     returnType("I")
 }
+
+// Older builds may not support saving photos from comments.
+internal val BytecodePatchContext.commentPhotoLogoMethod by gettingFirstMethodDeclarativelyOrNull {
+    returnType("V")
+    parameterTypes("Landroid/graphics/Bitmap;")
+    instructions("[tiktok_logo]"(String::equals))
+}
+
 internal val BytecodePatchContext.downloadUriMethod by gettingFirstMethodDeclaratively(
     "/",
     "/Camera",

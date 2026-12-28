@@ -8,9 +8,11 @@ import app.revanced.patches.tiktok.misc.settings.settingsStatusLoadMethod
 import app.revanced.util.findInstructionIndicesReversedOrThrow
 import app.revanced.util.getReference
 import app.revanced.util.returnEarly
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val EXTENSION_CLASS_DESCRIPTOR = "Lapp/revanced/extension/tiktok/download/DownloadsPatch;"
 
@@ -46,6 +48,31 @@ val downloadsPatch = bytecodePatch(
                 nop
             """,
         )
+
+        // Replace the final logo blit only. Static dispatch consumes the same five
+        // registers, including the original canvas, coordinates and nullable paint.
+        val logo = commentPhotoLogoMethod
+        val draw = logo?.instructions?.lastOrNull { insn ->
+            insn.opcode == Opcode.INVOKE_VIRTUAL &&
+                insn is FiveRegisterInstruction && insn.registerCount == 5 &&
+                insn.getReference<MethodReference>()?.let { call ->
+                    call.definingClass == "Landroid/graphics/Canvas;" && call.name == "drawBitmap" &&
+                        call.returnType == "V" && call.parameterTypes.map { it.toString() } ==
+                        listOf("Landroid/graphics/Bitmap;", "F", "F", "Landroid/graphics/Paint;")
+                } == true
+        }
+        if (logo != null && draw != null) {
+            val r = draw as FiveRegisterInstruction
+            val args = listOf(r.registerC, r.registerD, r.registerE, r.registerF, r.registerG)
+                .joinToString(", ") { "v$it" }
+            logo.replaceInstruction(
+                draw.location.index,
+                "invoke-static { $args }, $EXTENSION_CLASS_DESCRIPTOR->drawCommentLogo(" +
+                    "Landroid/graphics/Canvas;Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V",
+            )
+        } else {
+            println("Downloads: no compatible comment photo logo draw found, leaving photos unchanged")
+        }
 
         // Change the download path patch.
         downloadUriMethod.apply {

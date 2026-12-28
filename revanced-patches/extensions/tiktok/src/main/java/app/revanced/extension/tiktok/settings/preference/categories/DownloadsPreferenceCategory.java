@@ -28,7 +28,7 @@ public class DownloadsPreferenceCategory extends ConditionalPreferenceCategory {
         ));
         addPreference(new TogglePreference(
                 context,
-                "Remove watermark", "",
+                "Remove watermark", "Skip the TikTok watermark on video and comment photo downloads.",
                 Settings.DOWNLOAD_WATERMARK
         ));
     }
