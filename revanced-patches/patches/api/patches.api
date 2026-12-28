@@ -1302,6 +1302,10 @@ public final class app/revanced/patches/tiktok/interaction/downloads/DownloadsPa
 	public static final fun getDownloadsPatch ()Lapp/revanced/patcher/patch/Patch;
 }
 
+public final class app/revanced/patches/tiktok/interaction/holdspeed/HoldToSpeedUpPatchKt {
+	public static final fun getHoldToSpeedUpPatch ()Lapp/revanced/patcher/patch/Patch;
+}
+
 public final class app/revanced/patches/tiktok/interaction/seekbar/ShowSeekbarPatchKt {
 	public static final fun getShowSeekbarPatch ()Lapp/revanced/patcher/patch/Patch;
 }

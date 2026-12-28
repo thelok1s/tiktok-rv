@@ -421,6 +421,7 @@ jobs:
               -e "Remember clear display" \
               -e "Show seekbar" \
               -e "Playback speed" \
+              -e "Hold to speed up" \
               -e "Disable login requirement" 2>&1 | tee "$PATCH_LOG"
 
             # revanced-cli still writes an APK when individual patches fail. Never ship a build
