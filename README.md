@@ -33,7 +33,8 @@
 * **Меню настроек:** Добавляет пункт «ReVanced settings» в настройки TikTok (вверху экрана «Условия и политики»), где можно переключать функции мода — включая автопролистывание рекламы, параметры загрузок и фильтрацию контента.
 * **Отключение требования входа:** Обходит обязательный экран входа/регистрации, позволяя сразу просматривать контент без аккаунта.
 * **Фильтр ленты:** Удаляет рекламу из видеоленты. Реклама распознаётся по нескольким признакам объекта `Aweme` (`adAwemeSource`, `getAwemeRawAd`, `isAd`, а также собственный классификатор TikTok `isPseudoAd` для брендовых и фото-объявлений). Объявления, которые рекламный движок вставляет в ленту уже *после* её загрузки (рекламные «поды», обходящие фильтр списка), автоматически проматываются в момент появления.
-* **Загрузки:** Принудительно включает скачивание всех видео (вероятно, функция сломана со стороны сервера), удаляет watermark TikTok из скачанных видео и изменяет директорию загрузки по умолчанию на /sdcard/Pictures/TikTok.
+* **Фильтр мини-драм.** Опция `Hide mini dramas` скрывает ролики, которые TikTok помечает как мини-драмы, в рекомендациях и подписках.
+* **Загрузки:** Принудительно включает скачивание всех видео (вероятно, функция сломана со стороны сервера), сохраняет видео и фото из комментариев без водяного знака TikTok. Папка по умолчанию — `/sdcard/Pictures/TikTok`.
 * **Скорость воспроизведения:** Добавляет управление скоростью воспроизведения. Метод `getCurrentAweme` определяется по сигнатуре (fingerprint), а не по жёстко заданному обфусцированному имени, поэтому патч переносится между версиями и ветками (global/asia) без правок.
 * **Отображение seekbar:** Принудительно показывает seekbar видео, позволяя перематывать любые ролики.
 * **Запоминание Clear Display:** Сохраняет выбранный режим «Clear Display» между видео.
@@ -82,7 +83,7 @@
 5. На открывшейся странице в самом верху (первым пунктом) нажмите на **«ReVanced settings»**.
 
 Внутри меню доступны параметры:
-* **Feed filter:** выключение рекламы, пропуск рекламы при показе (`Skip ads at render`), скрытие прямых эфиров, историй и фото-постов. Опция `Hide mini dramas` скрывает мини-драмы в рекомендациях и подписках по метаданным TikTok. По умолчанию она выключена.
+* **Feed filter:** выключение рекламы, пропуск рекламы при показе (`Skip ads at render`), скрытие прямых эфиров, историй и фото-постов. Фильтр `Hide mini dramas` по умолчанию выключен. После переключения нажмите `Restart`.
 * **Downloads:** выбор папки для загрузок. Опция `Remove watermark` также отключает добавление логотипа при сохранении фото из комментариев. Встроенные в исходное изображение знаки остаются.
 * **SIM spoof:** подмена региона SIM-карты (по умолчанию — `LV`, Латвия) для обхода ограничений ленты.
 * **About / Extension:** версии мода и ссылка на репозиторий.
@@ -151,7 +152,8 @@ The modified TikTok application provides the following features:
 * **Settings menu:** Adds a "ReVanced settings" entry into TikTok's settings (at the very top of the "Terms and Policies" page), where mod features can be toggled — including ad auto-swiping, download settings, and content filters.
 * **Disable login requirement:** Bypasses the mandatory login/sign-up screen, allowing you to view content immediately without an account.
 * **Feed filter:** Removes advertisements from the video feed. Ads are detected via several `Aweme` signals (`adAwemeSource`, `getAwemeRawAd`, `isAd`, and TikTok's own `isPseudoAd` classifier for brand-takeover and photo ads). Ads that the ad engine injects into the feed *after* it loads (ad-pods that bypass the list filter) are automatically skipped the moment they appear.
-* **Downloads:** Force-enables downloading for all videos, removes the TikTok watermark from downloaded videos, and changes the default download directory to `/sdcard/Pictures/TikTok`.
+* **Mini drama filter.** `Hide mini dramas` hides videos tagged by TikTok as mini dramas in For You and Following.
+* **Downloads:** Force-enables downloading for all videos, skips the TikTok watermark on videos and comment photos, and sets the default download directory to `/sdcard/Pictures/TikTok`.
 * **Playback speed:** Adds playback speed controls. The `getCurrentAweme` method is resolved by fingerprint rather than a hardcoded obfuscated name, so the patch carries across versions and branches (global/asia) without edits.
 * **Show seekbar:** Forces the video seekbar to be visible, allowing you to scrub through any video.
 * **Remember Clear Display:** Saves your chosen "Clear Display" mode across videos.
@@ -200,7 +202,7 @@ The mod's settings menu is integrated directly into TikTok, but is tucked away i
 5. At the very top of that page, tap the first item: **"ReVanced settings"**.
 
 Inside the menu you can configure:
-* **Feed filter:** Ad removal toggles, render-time ad auto-skip (`Skip ads at render`), hiding live streams, stories, and photo posts. Enable `Hide mini dramas` to filter TikTok-tagged mini dramas in For You and Following. It is off by default.
+* **Feed filter:** Ad removal toggles, render-time ad auto-skip (`Skip ads at render`), hiding live streams, stories, and photo posts. `Hide mini dramas` is off by default. Tap `Restart` after changing it.
 * **Downloads:** Custom download directory and watermark removal. `Remove watermark` also skips the logo added when saving comment photos. It preserves marks already embedded in the image.
 * **SIM spoof:** SIM country code spoofing (default is `LV` - Latvia).
 * **About / Extension:** Version information and repository links.
