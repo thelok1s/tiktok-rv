@@ -35,6 +35,7 @@
 * **Фильтр ленты:** Удаляет рекламу из видеоленты. Реклама распознаётся по нескольким признакам объекта `Aweme` (`adAwemeSource`, `getAwemeRawAd`, `isAd`, а также собственный классификатор TikTok `isPseudoAd` для брендовых и фото-объявлений). Объявления, которые рекламный движок вставляет в ленту уже *после* её загрузки (рекламные «поды», обходящие фильтр списка), автоматически проматываются в момент появления.
 * **Загрузки:** Принудительно включает скачивание всех видео (вероятно, функция сломана со стороны сервера), удаляет watermark TikTok из скачанных видео и изменяет директорию загрузки по умолчанию на /sdcard/Pictures/TikTok.
 * **Скорость воспроизведения:** Добавляет управление скоростью воспроизведения. Метод `getCurrentAweme` определяется по сигнатуре (fingerprint), а не по жёстко заданному обфусцированному имени, поэтому патч переносится между версиями и ветками (global/asia) без правок.
+* **Ускорение удержанием:** Принудительно включает встроенный жест TikTok: удержание левого или правого края видео, чтобы увеличить скорость до 2x.
 * **Отображение seekbar:** Принудительно показывает seekbar видео, позволяя перематывать любые ролики.
 * **Запоминание Clear Display:** Сохраняет выбранный режим «Clear Display» между видео.
 * **Подмена SIM-региона:** Подменяет регион SIM-карты (по умолчанию — Латвия) для обхода региональных ограничений контента. Загрузка контента работает.
@@ -153,6 +154,7 @@ The modified TikTok application provides the following features:
 * **Feed filter:** Removes advertisements from the video feed. Ads are detected via several `Aweme` signals (`adAwemeSource`, `getAwemeRawAd`, `isAd`, and TikTok's own `isPseudoAd` classifier for brand-takeover and photo ads). Ads that the ad engine injects into the feed *after* it loads (ad-pods that bypass the list filter) are automatically skipped the moment they appear.
 * **Downloads:** Force-enables downloading for all videos, removes the TikTok watermark from downloaded videos, and changes the default download directory to `/sdcard/Pictures/TikTok`.
 * **Playback speed:** Adds playback speed controls. The `getCurrentAweme` method is resolved by fingerprint rather than a hardcoded obfuscated name, so the patch carries across versions and branches (global/asia) without edits.
+* **Hold to speed up:** Force-enables TikTok's built-in gesture: hold the left or right edge of a video to play it at 2x.
 * **Show seekbar:** Forces the video seekbar to be visible, allowing you to scrub through any video.
 * **Remember Clear Display:** Saves your chosen "Clear Display" mode across videos.
 * **SIM spoof:** Spoofs the SIM card region (defaults to Latvia) to bypass regional content restrictions. Content loading works.
