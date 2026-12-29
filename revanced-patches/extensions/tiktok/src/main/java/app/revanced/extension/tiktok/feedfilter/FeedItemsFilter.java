@@ -12,6 +12,7 @@ public final class FeedItemsFilter {
             new AdsFilter(),
             new LiveFilter(),
             new StoryFilter(),
+            new DramaFilter(),
             new ImageVideoFilter(),
             new ShopFilter()
     );

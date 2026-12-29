@@ -2,8 +2,10 @@ package app.revanced.patches.tiktok.shared
 
 import app.revanced.patcher.*
 import app.revanced.patcher.patch.BytecodePatchContext
+import app.revanced.util.getReference
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 internal val BytecodePatchContext.getEnterFromMethod by gettingFirstImmutableMethodDeclaratively {
     definingClass("/BaseListFragmentPanel;")
@@ -21,12 +23,15 @@ internal val BytecodePatchContext.getEnterFromMethod by gettingFirstImmutableMet
     )
 }
 
-// Anchored by name: up to 46.x the body contained "method_enable_viewpager_preload_duration",
-// but 47.x moved that preload logic into ViewPagerPanelComponent, leaving the method itself
-// (BaseListFragmentPanel.onRenderFirstFrame(String)) intact and un-obfuscated.
+// 37.x and 45.x obfuscate the callback name. 47.x moved the preload marker to
+// a different class but kept the public callback name on BaseListFragmentPanel.
 internal val BytecodePatchContext.onRenderFirstFrameMethod by gettingFirstMethodDeclaratively {
-    name("onRenderFirstFrame")
     definingClass("/BaseListFragmentPanel;")
     returnType("V")
     parameterTypes("Ljava/lang/String;")
+    custom {
+        name == "onRenderFirstFrame" || implementation?.instructions?.any {
+            it.getReference<StringReference>()?.string == "method_enable_viewpager_preload_duration"
+        } == true
+    }
 }

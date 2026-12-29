@@ -47,6 +47,11 @@ public class FeedFilterPreferenceCategory extends ConditionalPreferenceCategory 
         ));
         addPreference(new TogglePreference(
                 context,
+                "Hide mini dramas", "Hide videos marked as mini dramas in For You and Following.",
+                Settings.HIDE_DRAMA
+        ));
+        addPreference(new TogglePreference(
+                context,
                 "Hide image video", "Hide image video from feed.",
                 Settings.HIDE_IMAGE
         ));
